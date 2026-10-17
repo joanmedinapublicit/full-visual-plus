@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-16T18:46:01.172Z",
+  "provider": "elevenlabs",
+  "model": "eleven_v3",
+  "configSource": "explicit",
+  "requestedVoice": "JBFqnCBsd6RMkjVDRZzb",
+  "resolvedVoice": {
+    "id": "JBFqnCBsd6RMkjVDRZzb",
+    "name": null,
+    "selection": "specified"
+  },
+  "inputFingerprint": "d5185714d1cf2a9575f958290ff77d02971a4a60402f87b864b23b180112f31a",
+  "requestFingerprint": "53830660dbbad4b94efcc1c8e0a9b77325836958b6fccecffbc6194d94e5ecfe",
+  "settingsSha256": "68517a5d1a833056980f6b16291f1b1e4efaf3f60f9b41dd0aeae5ce2bb26e1e",
+  "textSha256": "24dd7de2764923afb3d4c2c4fbfa38a1adde6494af841ff47dfcb652c752a07f",
+  "textCharacters": 134,
+  "audioSha256": "0aa8318b9c4a8fa74f2bf37a577925af2f8db35ea2899bd04325979c45b3eb6f",
+  "bytes": 127938,
+  "providerRequestId": "s8ZJYBrJ4zIaNnCzgyeD",
+  "durationSeconds": 7.92,
+  "codec": "mp3",
+  "sampleRate": 44100,
+  "channels": 1,
+  "fullDecode": true
+}

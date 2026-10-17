@@ -1,0 +1,20 @@
+# keys and machine state: never in git
+.env*
+.keyframes/
+.impeccable/
+node_modules/
+dist/
+.DS_Store
+# speech models: fetched again on each machine (scripts/transcribe.mjs)
+models/*.bin
+whisper.cpp/
+# generated pictures and renders
+engine/full-visual/output/
+engine/full-visual/reels/*/stills/
+engine/full-visual/reels/*/review/*.png
+engine/full-visual/reels/*/review/*.mp4
+workspace/library/plus/previews/
+workspace/library/browser-profile/
+workspace/output/**/*.mp4
+workspace/input/**
+!workspace/input/.gitkeep

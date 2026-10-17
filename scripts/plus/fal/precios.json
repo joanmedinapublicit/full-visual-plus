@@ -1,0 +1,106 @@
+{
+ "_nota": "Precios estimados en USD, revisados 2026-09-06 en fal.ai. Edita si cambian. Imagen: por imagen 1024x1024 aprox. Video: por segundo. Habla/voz revisados 2026-09-29.",
+ "imagen": {
+  "schnell": {
+   "id": "fal-ai/flux/schnell",
+   "usd": 0.003,
+   "desc": "descarte masivo, calidad baja"
+  },
+  "flux2": {
+   "id": "fal-ai/flux-2-pro",
+   "usd": 0.03,
+   "desc": "fotorrealismo, renders, glass"
+  },
+  "seedream": {
+   "id": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+   "usd": 0.04,
+   "desc": "ilustracion, estetica"
+  },
+  "recraft": {
+   "id": "fal-ai/recraft/v3/text-to-image",
+   "usd": 0.04,
+   "desc": "UI, iconos, vector"
+  },
+  "banana": {
+   "id": "fal-ai/nano-banana",
+   "usd": 0.04,
+   "desc": "Gemini, edicion sobre referencia"
+  },
+  "banana-edit": {
+   "id": "fal-ai/nano-banana/edit",
+   "usd": 0.04,
+   "desc": "Gemini, editar imagen dada (--ref)"
+  },
+  "banana-pro": {
+   "id": "fal-ai/nano-banana-pro",
+   "usd": 0.15,
+   "desc": "Gemini Pro, maxima coherencia"
+  }
+ },
+ "video": {
+  "seedance-mini": {
+   "id": "bytedance/seedance-2.0/mini/image-to-video",
+   "usd_seg": 0.15,
+   "desc": "720p barato"
+  },
+  "seedance-fast": {
+   "id": "bytedance/seedance-2.0/fast/image-to-video",
+   "usd_seg": 0.24,
+   "desc": "720p rapido"
+  },
+  "seedance": {
+   "id": "bytedance/seedance-2.0/image-to-video",
+   "usd_seg": 0.3,
+   "desc": "720p estandar"
+  }
+ },
+ "tope_por_lote_usd": 2.0,
+ "tope_mensual_usd": 15.0,
+ "habla": {
+  "veo31-fast": {
+   "id": "fal-ai/veo3.1/fast/image-to-video",
+   "usd_seg": 0.15,
+   "tipo": "prompt",
+   "desc": "Veo 3.1 fast: persona + voz + lipsync nativos desde imagen (4/6/8 s). El mas realista"
+  },
+  "omnihuman": {
+   "id": "fal-ai/bytedance/omnihuman/v1.5",
+   "usd_seg": 0.16,
+   "tipo": "audio",
+   "desc": "imagen + audio -> persona hablando, gesto natural, voz consistente"
+  },
+  "fabric": {
+   "id": "veed/fabric-1.0",
+   "usd_seg": 0.15,
+   "tipo": "audio",
+   "desc": "imagen + audio -> lipsync (720p; 480p a 0,08)"
+  },
+  "veo31": {
+   "id": "fal-ai/veo3.1/image-to-video",
+   "usd_seg": 0.4,
+   "tipo": "prompt",
+   "desc": "Veo 3.1 estandar con audio: mejor actuacion y boca que fast, 2,7x el precio"
+  }
+ },
+ "voz": {
+  "elevenlabs-v3": {
+   "id": "fal-ai/elevenlabs/tts/eleven-v3",
+   "usd_1k": 0.1,
+   "desc": "ElevenLabs v3, por 1000 caracteres"
+  }
+ },
+ "musica": {
+  "elevenlabs-music": {
+   "id": "fal-ai/elevenlabs/music",
+   "usd_min": 0.6,
+   "desc": "ElevenLabs Music: canción con voz o instrumental; se cobra por minuto empezado"
+  }
+ },
+ "sfx": {
+  "elevenlabs-sfx": {
+   "id": "fal-ai/elevenlabs/sound-effects/v2",
+   "usd_seg": 0.002,
+   "desc": "ElevenLabs efectos de sonido, 0,5-22 s"
+  }
+ }
+}

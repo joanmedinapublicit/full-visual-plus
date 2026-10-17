@@ -1,0 +1,13 @@
+{
+  "code": "pt-PT",
+  "name": "Português de Portugal",
+  "status": "novo no Plus: ainda não testado num reel publicado. Ouve a gravação inteira antes de montar.",
+  "speechModel": "multilingual small (models/ggml-small.bin)",
+  "voice": { "provider": "elevenlabs", "suggestion": "uma voz portuguesa (de Portugal) da biblioteca do ElevenLabs com eleven_v3, escolhida de ouvido", "audition": "node scripts/plus/voices.mjs list --language pt --accent portugal" },
+  "glue": ["Ora bem", "Ou seja", "É que", "O curioso é que", "Acontece que", "Basicamente", "Repara", "Portanto", "Mas atenção"],
+  "numbers": { "caption": "1500 · 2,5 % em algarismos no caption.txt", "spoken": "No script.v3.txt, por extenso: «mil e quinhentos euros», «dois vírgula cinco por cento»." },
+  "ask": "Comenta «PALAVRA» e eu envio-te.",
+  "follow": "Segue-me, que no próximo conto-te…",
+  "commentBox": "Adiciona um comentário...",
+  "notes": "Português europeu: tu e o pronome depois do verbo (envio-te). Uma voz brasileira não serve."
+}

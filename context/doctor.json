@@ -1,0 +1,127 @@
+{
+  "at": "2026-10-16T18:37:12.621Z",
+  "checks": [
+    {
+      "name": "node",
+      "status": "ok",
+      "detail": "Node 26.8.1",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "packages",
+      "status": "ok",
+      "detail": "packages installed",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "editor",
+      "status": "ok",
+      "detail": "video editor ready",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "ffmpeg",
+      "status": "ok",
+      "detail": "ffmpeg and ffprobe run (the full build installed with the packages)",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "browser",
+      "status": "ok",
+      "detail": "render browser present",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "transcription",
+      "status": "warn",
+      "detail": "speech model is not here yet",
+      "fix": "only formats with speech need it, and it installs itself the first time one runs",
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "python",
+      "status": "ok",
+      "detail": "Python runner present",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "disk",
+      "status": "ok",
+      "detail": "181 GB free",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "packs",
+      "status": "ok",
+      "detail": "full-visual 0.2.0",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "full-visual, ffmpeg",
+      "status": "ok",
+      "detail": "ffmpeg ready",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "full-visual, ffprobe",
+      "status": "ok",
+      "detail": "ffprobe ready",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "you",
+      "status": "ok",
+      "detail": "nothing yet, which is right on day one",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "you, full-visual",
+      "status": "ok",
+      "detail": "nothing yet, which is right on day one",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "commands",
+      "status": "ok",
+      "detail": "13 skills and agent entry points checked",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    },
+    {
+      "name": "keys",
+      "status": "ok",
+      "detail": "all keys present",
+      "fix": null,
+      "who": "agent",
+      "cmd": null
+    }
+  ],
+  "blocking": false,
+  "version": "0.2.10"
+}

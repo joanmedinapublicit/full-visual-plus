@@ -1,0 +1,8 @@
+{
+  "provider": "fal",
+  "voice": "851ejYcv2BoNPjrkw93G",
+  "model": "eleven_v3",
+  "batch": "plus-barrera-del-sonido-y-ambulancias-toma-mvbfwnqa",
+  "usd": 0.1246,
+  "padded": true
+}

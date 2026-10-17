@@ -1,0 +1,124 @@
+// Scene `hook`: "Si te vas seis meses al espacio, vuelves más joven que tus amigos, pero con los huesos como si
+// hubieran pasado veinte años."
+// Frame 0: Bruce McCandless, untethered over the Earth (NASA s84-27017, 1984), big and drifting towards you, the
+// Earth turning under him. "meses": a reading, 6 months in orbit. "espacio": the sun slides across his visor.
+// "joven": his clock reading runs to −0,005 s, in cyan. "huesos": a scan line runs down him and turns the photograph
+// into an X-ray: his skeleton glows inside the suit. "veinte": the bones empty out and turn amber while +20 años
+// counts up. The two readings, younger and older, are the whole reel.
+import React from "react";
+import { Img } from "remotion";
+import { blurIn, countTo, ease, pop, prog, useScene } from "../../../src/engine";
+import { AMBER, Bone, CYAN, CaptionShade, Earth, Readout, Stars, asset, es, lerp } from "./kit";
+
+// the astronaut cut-out is 1378 x 1500; his joints, in its own pixels
+export const ASTRO = { w: 1378, h: 1500 };
+export const JOINTS = {
+  hipA: [610, 905] as [number, number],
+  kneeA: [335, 1140] as [number, number],
+  ankleA: [160, 1255] as [number, number],
+  hipB: [790, 985] as [number, number],
+  kneeB: [500, 1290] as [number, number],
+  ankleB: [290, 1392] as [number, number],
+  neck: [880, 560] as [number, number],
+  pelvis: [700, 900] as [number, number],
+};
+
+/** the X-ray of him: spine, pelvis, the four long bones of the legs. Drawn in the cut-out's own pixels */
+export const Skeleton: React.FC<{ f: number; loss: number; warm: number }> = ({ f, loss, warm }) => {
+  const color = warm > 0.5 ? AMBER : CYAN;
+  const J = JOINTS;
+  return (
+    <g>
+      {/* spine: vertebrae from the pelvis up to the neck */}
+      {Array.from({ length: 11 }, (_, i) => {
+        const t = i / 10;
+        const x = lerp(J.pelvis[0], J.neck[0], t);
+        const y = lerp(J.pelvis[1], J.neck[1], t) + Math.sin(t * Math.PI) * 18;
+        return <rect key={i} x={x - 22} y={y - 12} width={44} height={24} rx={9} fill={color} opacity={0.55 - 0.25 * loss} transform={`rotate(-50 ${x} ${y})`} />;
+      })}
+      <ellipse cx={J.pelvis[0] + 20} cy={J.pelvis[1] + 20} rx={120} ry={70} fill="none" stroke={color} strokeWidth={14} opacity={0.5 - 0.2 * loss} transform={`rotate(-40 ${J.pelvis[0]} ${J.pelvis[1]})`} />
+      <Bone id="fa" a={J.hipA} b={J.kneeA} w={66} f={f} loss={loss} color={color} />
+      <Bone id="ta" a={J.kneeA} b={J.ankleA} w={54} f={f} loss={loss} color={color} />
+      <Bone id="fb" a={J.hipB} b={J.kneeB} w={66} f={f} loss={loss} color={color} />
+      <Bone id="tb" a={J.kneeB} b={J.ankleB} w={54} f={f} loss={loss} color={color} />
+    </g>
+  );
+};
+
+/** McCandless, with an X-ray of him revealed down to `scan` (0..1 of his height) */
+export const Astronaut: React.FC<{ f: number; x: number; y: number; s: number; rot: number; scan: number; loss: number; warm: number; glint?: number }> = ({ f, x, y, s, rot, scan, loss, warm, glint = 0 }) => {
+  const cut = (1 - scan) * 100;
+  const xray = "grayscale(1) invert(1) brightness(0.62) sepia(1) hue-rotate(170deg) saturate(2.6) contrast(1.15)";
+  return (
+    <div style={{ position: "absolute", left: x - ASTRO.w / 2, top: y - ASTRO.h / 2, width: ASTRO.w, height: ASTRO.h, transform: `rotate(${rot}deg) scale(${s})` }}>
+      <Img src={asset("astronaut.png")} style={{ position: "absolute", inset: 0, width: ASTRO.w, height: ASTRO.h }} />
+      {/* the sun sliding across his gold visor */}
+      {glint > 0 && glint < 1 && (
+        <div style={{ position: "absolute", left: 960 + lerp(-140, 180, glint), top: 340 + lerp(-60, 120, glint), width: 120, height: 120, borderRadius: 999, background: "radial-gradient(circle, rgba(255,250,220,0.95) 0%, rgba(255,220,140,0.35) 40%, rgba(255,220,140,0) 70%)", opacity: Math.sin(glint * Math.PI) }} />
+      )}
+      {scan > 0 && (
+        <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${cut.toFixed(2)}% 0)` }}>
+          <Img src={asset("astronaut.png")} style={{ position: "absolute", inset: 0, width: ASTRO.w, height: ASTRO.h, filter: xray, opacity: 0.94 }} />
+          <svg width={ASTRO.w} height={ASTRO.h} style={{ position: "absolute", inset: 0 }}>
+            <Skeleton f={f} loss={loss} warm={warm} />
+          </svg>
+        </div>
+      )}
+      {scan > 0 && scan < 1 && (
+        <div style={{ position: "absolute", left: -60, top: scan * ASTRO.h - 70, width: ASTRO.w + 120, height: 140, pointerEvents: "none" }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 70, background: `linear-gradient(180deg, rgba(127,231,255,0) 0%, ${CYAN}66 100%)` }} />
+          <div style={{ position: "absolute", left: 0, top: 66, width: "100%", height: 8, background: CYAN, boxShadow: `0 0 40px 12px ${CYAN}` }} />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const Hook: React.FC = () => {
+  const { f, cue, endsOn, scene } = useScene();
+  const t = { meses: cue("meses"), espacio: cue("espacio,"), joven: cue("joven"), huesos: cue("huesos"), veinte: cue("veinte") };
+
+  // he drifts towards you the whole time, turning a little: the one thing that is already moving on frame 0
+  const life = (f - scene.from) / Math.max(1, scene.to - scene.from);
+  // the arrival: he comes at you out of the dark, tumbling, and settles as "espacio" is said
+  const arrive = prog(f, -10, t.espacio + 14, ease.out);
+  const s = lerp(0.42, 0.74, arrive) + 0.07 * life;
+  const rot = lerp(-24, -5, arrive) + 7 * life;
+  const streak = 1 - prog(f, 0, t.espacio, ease.out);
+  const months = Math.round(countTo(f, 4, Math.max(8, t.meses - 4), 0, 6));
+  const ax = 560 + 26 * Math.sin(f / 70);
+  const ay = lerp(1060, 985, arrive) - 18 * life + 8 * Math.sin(f / 45);
+
+  const scanStart = t.huesos - 6;
+  const scan = prog(f, scanStart, 30, ease.inOut);
+  const lossStart = endsOn("veinte", 34);
+  const loss = prog(f, lossStart, 34, ease.inOut);
+  const warm = prog(f, lossStart + 10, 20, ease.linear);
+
+  const younger = countTo(f, endsOn("joven", 26), 26, 0, 0.005);
+  const older = countTo(f, endsOn("veinte", 30), 30, 0, 20);
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <Stars f={f} seed={4} n={170} speed={1 + 14 * streak} streak={streak} />
+      <Earth f={f} top={1150} w={2200} />
+      <Astronaut f={f} x={ax} y={ay} s={s} rot={rot} scan={scan} loss={loss} warm={warm} glint={prog(f, t.espacio - 4, 40, ease.inOut)} />
+      <CaptionShade to={620} />
+
+      {/* six months in orbit */}
+      <div style={{ position: "absolute", left: 60, top: 560, ...pop(f, 2, { dur: 9, from: 0.6 }) }}>
+        <Readout x={0} y={0} label="EN ÓRBITA" value={`${months}`} unit="meses" color="#C9D6F2" glow={0.15} scale={0.78} />
+      </div>
+
+      {/* younger: his clock behind ours */}
+      <div style={{ position: "absolute", left: 0, top: 0, ...blurIn(f, endsOn("joven", 26), { dur: 8, rise: 16 }) }}>
+        <Readout x={1020} y={560} anchor="right" label="TU RELOJ" value={`−${es(younger, 3)}`} unit="s" color={CYAN} glow={0.25 + 0.4 * prog(f, t.joven, 14)} scale={0.9} />
+      </div>
+
+      {/* older: what his bones lost */}
+      <div style={{ position: "absolute", left: 0, top: 0, ...blurIn(f, endsOn("veinte", 30), { dur: 8, rise: 16 }) }}>
+        <Readout x={1020} y={1250} anchor="right" label="TUS HUESOS" value={`+${Math.round(older)}`} unit="años" color={AMBER} glow={0.3 + 0.5 * prog(f, t.veinte, 16)} />
+      </div>
+    </div>
+  );
+};

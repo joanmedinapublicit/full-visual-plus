@@ -1,0 +1,38 @@
+# Por qué el gancho del metro está suelto. Script: script.txt (2026-10-15, one opening, short). Facts: workspace/projects/2026-10-15-full-visual-metro/research.md. Style: workspace/input/reference-DeMywLQDmBm/study/study.md.
+== hook | ground: dark
+¿Por qué el *gancho*
+del *metro*
+está *suelto?*
+No, no está *roto.*
+== grosor | ground: dark
+Se *mueve* justo
+lo que mide de *grueso,*
+ni un pelo más.
+== tabla | ground: dark
+Si lo enganchas / en una *tabla*
+y *tiras,*
+*sale,*
+y el *cero* queda justo
+donde toca la tabla.
+== pared | ground: dark
+Pero si lo *empujas*
+contra una *pared,*
+*entra,*
+y el *cero* queda justo
+donde toca la pared.
+== medida | ground: dark
+Así, midas / como *midas,*
+su *grosor* nunca
+se *cuela* / en la medida.
+== aprieta | ground: dark
+Si lo *aprietas,*
+una de las dos medidas
+te saldrá siempre *mal.*
+== proposito | ground: dark
+Así que sí, / está *suelto,*
+pero a *propósito.*
+== cta | ground: dark
+*Envíaselo*
+a ese *amigo* que le ha apretado
+el gancho al metro
+pensando que estaba *roto.*

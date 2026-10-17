@@ -1,0 +1,46 @@
+{
+  "state": "failed",
+  "pid": 6794,
+  "project": "2026-10-16-full-visual-barrera-del-sonido-y-ambulancias",
+  "startedAt": "2026-10-16T20:51:28.331Z",
+  "cloud": false,
+  "jobs": [
+    {
+      "slug": "barrera-del-sonido-y-ambulancias",
+      "state": "failed",
+      "progress": 0,
+      "startedAt": "2026-10-16T20:51:31.697Z",
+      "error": "} Node.js v26.8.1",
+      "finishedAt": "2026-10-16T20:51:36.745Z"
+    },
+    {
+      "slug": "barrera-del-sonido-y-ambulancias-h2",
+      "state": "failed",
+      "progress": 0,
+      "startedAt": "2026-10-16T20:51:31.699Z",
+      "error": "} Node.js v26.8.1",
+      "finishedAt": "2026-10-16T20:51:36.824Z"
+    },
+    {
+      "slug": "barrera-del-sonido-y-ambulancias-h3",
+      "state": "failed",
+      "progress": 0,
+      "startedAt": "2026-10-16T20:51:31.700Z",
+      "error": "} Node.js v26.8.1",
+      "finishedAt": "2026-10-16T20:51:36.683Z"
+    },
+    {
+      "slug": "barrera-del-sonido-y-ambulancias-h4",
+      "state": "failed",
+      "progress": 0,
+      "startedAt": "2026-10-16T20:51:31.701Z",
+      "error": "} Node.js v26.8.1",
+      "finishedAt": "2026-10-16T20:51:36.860Z"
+    }
+  ],
+  "tests": {
+    "ran": true,
+    "ok": true
+  },
+  "finishedAt": "2026-10-16T20:51:36.860Z"
+}

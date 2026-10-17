@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "binding": {
+    "creator": "Joan Medina",
+    "channel": null,
+    "format": "full-visual",
+    "source_workspace": null,
+    "custom_workspace": null
+  },
+  "setup": {
+    "status": "in_progress",
+    "answered_topics": [
+      "purpose"
+    ],
+    "open_topics": [
+      "references",
+      "caption",
+      "marker",
+      "background",
+      "voice",
+      "words",
+      "research"
+    ],
+    "deferred_topics": [],
+    "confirmation": null
+  },
+  "purpose": {
+    "audience": "gente de unos 23 años",
+    "goal": null,
+    "desired_viewer_response": null
+  },
+  "references": [],
+  "decisions": {},
+  "resolved": {
+    "theme": {},
+    "identity": {
+      "handle": null,
+      "name": null,
+      "bio": null,
+      "avatar": null,
+      "followers": null,
+      "source": null
+    },
+    "voice": null,
+    "chrome_boundaries": [],
+    "words": {
+      "script_source": null,
+      "closing_ask": null,
+      "post_caption": null
+    },
+    "research": {
+      "lanes": [],
+      "stance": null,
+      "avoid": [],
+      "choose_for_me": null
+    }
+  },
+  "declined_requests": [],
+  "tentative_inferences": [
+    "Tema y postura aún sin decidir: está probando. Ejemplos pedidos: la gravedad y la edad de un astronauta; qué hay dentro de un agujero negro.",
+    "Look delegado solo para estos ejemplos: \"lo más estético que puedas\". No es un default guardado."
+  ],
+  "superseded_decisions": [],
+  "look_test": {
+    "example_reel": null,
+    "render": null,
+    "stills": [],
+    "accepted": null
+  },
+  "implementation": {
+    "applied_revision": null,
+    "verified_revision": null,
+    "pending_in_engine": [],
+    "overrides": [],
+    "source_hashes": {}
+  }
+}

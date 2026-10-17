@@ -1,0 +1,37 @@
+{
+  "code": "es-ES",
+  "name": "Español de España",
+  "status": "probado: voz de ElevenLabs Tony con eleven_v4, alineación exacta",
+  "speechModel": "multilingual small (models/ggml-small.bin)",
+  "voice": {
+    "provider": "elevenlabs",
+    "suggestion": "Tony (851ejYcv2BoNPjrkw93G), eleven_v3, estabilidad 0 (creativa). Con el plan gratuito de ElevenLabs, por fal.ai: pago por uso, sin suscripción (voices.mjs take --provider fal).",
+    "audition": "node scripts/plus/voices.mjs list --language es"
+  },
+  "glue": [
+    "Vale, pues",
+    "O sea",
+    "Y es que",
+    "Lo curioso es que",
+    "Pues resulta que",
+    "Básicamente",
+    "Fíjate",
+    "Así que",
+    "Pero ojo"
+  ],
+  "numbers": {
+    "caption": "1.500 · 2,5 % · 10 000 € se escriben con cifras en caption.txt",
+    "spoken": "En script.v3.txt, en palabras: «mil quinientos euros», «dos coma cinco por ciento». Las siglas que la voz deletrea mal van con <phoneme> (ver reels/ia-humanidad/script.v3.txt)."
+  },
+  "ask": "Comenta «PALABRA» y te lo envío.",
+  "follow": "Sígueme, que en el próximo te cuento…",
+  "commentBox": "Añade un comentario...",
+  "notes": "Escrito como se habla en España, nunca traducido del inglés.",
+  "defaultVoice": {
+    "provider": "fal",
+    "id": "851ejYcv2BoNPjrkw93G",
+    "name": "Tony",
+    "model": "eleven_v3",
+    "stability": 0.0
+  }
+}

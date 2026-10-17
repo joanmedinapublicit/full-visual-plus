@@ -1,0 +1,27 @@
+{
+  "scenes": {
+    "numero": { "template": "BigNumber", "props": { "value": 1500, "land": "1.500", "suffix": " €", "label": "una cifra que aterriza en su palabra", "source": "Contenido de muestra" } },
+    "ventana": { "template": "AppWindow", "props": {
+      "app": "Registro", "url": "tuapp.com/registro",
+      "rows": [
+        { "label": "Nombre", "text": "Lucía", "type": true },
+        { "label": "Email", "text": "lucia@correo.com", "type": true, "on": "sola," },
+        { "text": "¿Qué edad tienes?", "missing": true, "pill": "falta", "on": "falta" }
+      ],
+      "button": "Crear cuenta" } },
+    "lista": { "template": "Checklist", "props": { "items": [ { "text": "Paso uno", "on": "uno," }, { "text": "Paso dos", "on": "dos," }, { "text": "El tercero", "on": "tercero" } ], "mark": "number" } },
+    "barras": { "template": "Bars", "props": { "bars": [ { "label": "Firefox", "value": 82, "on": "Firefox,", "logo": "logo-firefox.png" }, { "label": "Brave", "value": 64, "on": "Brave", "logo": "logo-brave.png" }, { "label": "Chrome", "value": 23, "on": "Chrome.", "logo": "logo-chrome.png", "highlight": true } ], "suffix": "%", "source": "Cifras de muestra" } },
+    "medidor": { "template": "Gauge", "props": { "value": 92, "max": 100, "threshold": 75, "land": "límite.", "unit": "%", "label": "del límite" } },
+    "documento": { "template": "Document", "props": {
+      "title": "Términos del servicio", "meta": "Ejemplo · 2026",
+      "lines": ["1. Estos términos regulan el uso del servicio.", "2. Puedes cancelar cuando quieras.", "3. Guardamos tus datos para mejorar.", "4. Podemos compartirlos con terceros", "   sin avisarte antes.", "5. La ley aplicable es la española.", "6. Cambios: te avisaremos por email."],
+      "highlight": 3, "scrollOn": "línea", "markOn": "importa." } },
+    "movil": { "template": "Phone", "props": { "title": "Marta", "messages": [ { "text": "¿Has visto el vídeo?", "on": "mensaje," }, { "text": "Sí, ¡increíble!", "on": "respuesta.", "from": "me" } ] } },
+    "versus": { "template": "Versus", "props": { "left": { "name": "Opción A", "value": "12 s", "note": "más lenta" }, "right": { "name": "Opción B", "value": "3 s", "note": "más rápida" }, "winner": "right", "decideOn": "gana" } },
+    "persona": { "template": "Person", "props": { "name": "Lucía Pérez", "role": "Ingeniera de datos", "on": "nombre", "badge": "Fuente", "badgeOn": "cargo." } },
+    "logos": { "template": "Logos", "props": { "logos": [ { "src": "logo-firefox.png", "name": "Firefox", "on": "Firefox," }, { "src": "logo-safari.png", "name": "Safari", "on": "Safari" }, { "src": "logo-chrome.png", "name": "Chrome", "on": "Chrome," } ], "strike": "Chrome", "strikeOn": "tacha." } },
+    "linea": { "template": "Timeline", "props": { "events": [ { "date": "2016", "text": "Se describe la técnica", "on": "2016," }, { "date": "2020", "text": "Se generaliza", "on": "2020" }, { "date": "2023", "text": "Firefox la bloquea", "on": "2023." } ] } },
+    "cita": { "template": "Quote", "props": { "text": "Una cita con sus palabras marcadas mientras se dicen.", "marks": [ { "word": "palabras", "on": "palabras" }, { "word": "marcadas", "on": "marcadas." } ], "by": "Ejemplo de cita" } },
+    "cta": { "template": "CommentCTA", "props": { "keyword": "DEMO", "typeOn": "DEMO", "reward": "Aquí tienes la demo completa", "handle": "@tucuenta", "placeholder": "Añade un comentario..." } }
+  }
+}

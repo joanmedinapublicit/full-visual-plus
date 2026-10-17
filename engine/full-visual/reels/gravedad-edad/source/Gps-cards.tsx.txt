@@ -1,0 +1,187 @@
+// Scene `gps`: "Parece nada, pero tu móvil lo nota: los relojes de los satélites del GPS se desfasan 38
+// millonésimas de segundo cada día. Sin corregirlo, tu mapa fallaría unos 10 kilómetros al día."
+// Over the Earth at night (NASA iss030e055569), your phone rises with its map and the blue dot. "nota": it buzzes.
+// "satélites": a GPS satellite slides in above it and its signal starts to reach the phone. "38": the satellite's
+// clock runs ahead to +38 µs. "millonésimas" / "día": what that unit is, per day. "mapa": the map, the dot where you
+// really are. "10": the dot slides away along the roads, a red line measuring 10 km behind it.
+import React from "react";
+import { Img } from "remotion";
+import { Travel, blurIn, countTo, draw, ease, jitter, pop, prog, useScene } from "../../../src/engine";
+import { AMBER, CYAN, CaptionShade, DIM, INK, MONO, RED, Readout, Stars, UI, asset, clamp01, lerp, rnd } from "./kit";
+
+const PH = { x: 250, y: 780, w: 480, h: 920, r: 74, bezel: 14 };
+const SC = { x: PH.x + PH.bezel, y: PH.y + PH.bezel, w: PH.w - 2 * PH.bezel, h: PH.h - 2 * PH.bezel };
+const DOT = { x: SC.x + SC.w * 0.42, y: SC.y + SC.h * 0.52 };
+const SAT = { x: 300, y: 610 };
+const BLUE = "#0A84FF";
+
+/** a city at night, drawn the way a phone's dark map draws it: blocks, two avenues, a river, a park */
+const MapView: React.FC<{ f: number; zoom: number; o: number }> = ({ f, zoom, o }) => {
+  const streets = [] as React.ReactNode[];
+  for (let i = -14; i <= 14; i++) {
+    const off = i * 46 + rnd(i, 2) * 10;
+    streets.push(<line key={`a${i}`} x1={-600} y1={off} x2={600} y2={off + 190} stroke="#24324A" strokeWidth={i % 4 === 0 ? 7 : 3} />);
+    streets.push(<line key={`b${i}`} x1={off} y1={-700} x2={off - 170} y2={700} stroke="#24324A" strokeWidth={i % 5 === 0 ? 7 : 3} />);
+  }
+  return (
+    <g opacity={o} transform={`translate(${DOT.x} ${DOT.y}) scale(${zoom})`}>
+      <rect x={-700} y={-800} width={1400} height={1600} fill="#0F1828" />
+      <path d="M -700 260 C -420 180 -260 330 -40 250 C 160 180 320 300 700 210 L 700 330 C 320 410 160 300 -40 370 C -260 450 -420 300 -700 380 Z" fill="#0E2C47" />
+      <path d="M 80 -380 l 160 -40 l 70 150 l -150 60 Z" fill="#12301F" />
+      <path d="M -330 -120 l 120 -20 l 40 110 l -130 30 Z" fill="#12301F" />
+      {streets}
+      <path d="M -700 -420 L 700 120" stroke="#3B4C6B" strokeWidth={14} />
+      <path d="M -260 -800 C -200 -300 -120 100 -60 800" stroke="#3B4C6B" strokeWidth={12} fill="none" />
+      <text x={70} y={-250} fill="#7F8BA3" fontFamily={UI} fontSize={30} fontWeight={600}>Centro</text>
+      <text x={-470} y={150} fill="#7F8BA3" fontFamily={UI} fontSize={30} fontWeight={600}>Río</text>
+    </g>
+  );
+};
+
+/** a GPS satellite: gold-foiled body, two blue wings, the antenna array pointing down at the Earth */
+const Satellite: React.FC<{ f: number }> = ({ f }) => (
+  <svg width={600} height={260} viewBox="-300 -130 600 260" style={{ overflow: "visible" }}>
+    <defs>
+      <linearGradient id="sat-foil" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#F7D27A" />
+        <stop offset="0.45" stopColor="#C8902E" />
+        <stop offset="1" stopColor="#7A5216" />
+      </linearGradient>
+      <linearGradient id="sat-wing" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#3A5FB8" />
+        <stop offset="1" stopColor="#14275C" />
+      </linearGradient>
+    </defs>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <rect x={s < 0 ? -290 : 80} y={-34} width={210} height={68} rx={4} fill="url(#sat-wing)" stroke="#8FB0FF" strokeWidth={1.5} />
+        {Array.from({ length: 7 }, (_, i) => (
+          <line key={i} x1={(s < 0 ? -290 : 80) + 30 * (i + 1)} y1={-34} x2={(s < 0 ? -290 : 80) + 30 * (i + 1)} y2={34} stroke="#8FB0FF" strokeWidth={1} opacity={0.6} />
+        ))}
+        <line x1={s < 0 ? -290 : 80} y1={0} x2={s < 0 ? 290 - 210 : -80} y2={0} stroke="#8FB0FF" strokeWidth={1} opacity={0.5} />
+        <rect x={s < 0 ? -80 : 60} y={-5} width={20} height={10} fill="#9AA6C2" />
+      </g>
+    ))}
+    <rect x={-60} y={-62} width={120} height={124} rx={8} fill="url(#sat-foil)" />
+    <path d="M -60 -20 L 60 -26 M -60 18 L 60 10 M -10 -62 L -16 62" stroke="#FFE7A8" strokeWidth={2} opacity={0.5} />
+    <rect x={-44} y={62} width={88} height={20} rx={4} fill="#D9DEE8" />
+    {Array.from({ length: 4 }, (_, i) => (
+      <rect key={i} x={-38 + i * 20} y={82} width={14} height={20} rx={3} fill="#BFC7D6" />
+    ))}
+    {/* the light that sweeps the foil as it turns */}
+    <rect x={-60} y={-62} width={120} height={124} rx={8} fill="#FFFFFF" opacity={0.18 + 0.15 * Math.sin(f / 18)} />
+  </svg>
+);
+
+export const Gps: React.FC = () => {
+  const { f, cue, endsOn, scene } = useScene();
+  const t = {
+    movil: cue("móvil"),
+    nota: cue("nota:"),
+    sat: cue("satélites"),
+    gps: cue("GPS"),
+    n38: cue("38"),
+    mill: cue("millonésimas"),
+    dia: cue("día."),
+    mapa: cue("mapa"),
+    n10: cue("10"),
+    km: cue("kilómetros"),
+  };
+  const enter = scene.from - 6;
+
+  // the phone: rises with the scene, its screen lights on "móvil", it buzzes on "nota"
+  const lit = 0.55 * prog(f, enter + 4, 12, ease.out) + 0.45 * prog(f, t.movil - 4, 10, ease.out);
+  const buzz = f >= t.nota && f < t.nota + 16 ? Math.sin((f - t.nota) * 2.2) * 7 * (1 - (f - t.nota) / 16) : 0;
+
+  // the signal: rings leaving the satellite towards the phone, from "GPS" on
+  const sig = f >= t.gps;
+
+  // the clock running ahead
+  const ahead = countTo(f, endsOn("38", 30), 30, 0, 38);
+
+  // the map: zooms in on "mapa", the dot slides away and lands on "10"
+  const zoom = lerp(1, 1.12, prog(f, t.mapa - 6, 24, ease.inOut));
+  const drift = prog(f, endsOn("10", 40), 40, ease.inOut) + 0.25 * prog(f, t.n10 + 4, 70, ease.out);
+  // the dot follows the avenue: down-right along the street grid
+  const dx = 150 * drift;
+  const dy = 230 * drift;
+  const km = countTo(f, endsOn("10", 40), 40, 0, 10);
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <Stars f={f} seed={9} n={120} />
+      {/* the Earth at night, under everything */}
+      <Img src={asset("night-lights.jpg")} style={{ position: "absolute", left: -260 + ((f * 0.25) % 80), top: 1060, width: 1700, height: (1700 * 1277) / 1920, opacity: 0.85 * prog(f, enter, 16, ease.out), transform: `translateY(${(1 - prog(f, enter, 20, ease.out)) * 120}px)` }} />
+      <div style={{ position: "absolute", left: 0, top: 1000, width: 1080, height: 240, background: "linear-gradient(180deg, #04060D 0%, rgba(4,6,13,0) 100%)" }} />
+
+      {/* the signal rings */}
+      {sig && (
+        <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+          {Array.from({ length: 4 }, (_, i) => {
+            const ph = ((f - t.gps) / 34 + i / 4) % 1;
+            const r = 40 + ph * 520;
+            return <circle key={i} cx={SAT.x} cy={SAT.y + 40} r={r} fill="none" stroke={CYAN} strokeWidth={3} opacity={0.55 * (1 - ph) * prog(f, t.gps, 10)} strokeDasharray="10 14" />;
+          })}
+          <line x1={SAT.x} y1={SAT.y + 60} x2={DOT.x} y2={SC.y + 40} stroke={CYAN} strokeWidth={2} opacity={0.35 * prog(f, t.gps, 10)} strokeDasharray="4 10" />
+        </svg>
+      )}
+
+      {/* the phone */}
+      <Travel at={enter} from="bottom" dist={420} dur={16} style={{ position: "absolute", left: 0, top: 0 }}>
+        <div style={{ position: "absolute", left: PH.x + buzz, top: PH.y, width: PH.w, height: PH.h, borderRadius: PH.r, background: "linear-gradient(145deg, #3A3F4B 0%, #15181F 40%, #2A2E38 100%)", boxShadow: "0 40px 120px rgba(0,0,0,0.7), inset 0 0 0 2px #50566480" }}>
+          <div style={{ position: "absolute", left: PH.bezel, top: PH.bezel, width: SC.w, height: SC.h, borderRadius: PH.r - PH.bezel, overflow: "hidden", background: "#05070B" }}>
+            <svg width={SC.w} height={SC.h} viewBox={`${SC.x} ${SC.y} ${SC.w} ${SC.h}`} style={{ position: "absolute", left: 0, top: 0 }}>
+              <MapView f={f} zoom={zoom} o={lit} />
+              {/* where you really are: a ring that stays */}
+              {f >= t.n10 - 40 && (
+                <g opacity={prog(f, endsOn("10", 40), 8)}>
+                  <circle cx={DOT.x} cy={DOT.y} r={30} fill="none" stroke={INK} strokeWidth={3} strokeDasharray="6 6" />
+                  <text x={DOT.x - 46} y={DOT.y - 46} fill={INK} fontFamily={UI} fontSize={32} fontWeight={700}>Tú</text>
+                </g>
+              )}
+              {/* the error, drawn behind the dot as it leaves */}
+              {drift > 0 && <line x1={DOT.x} y1={DOT.y} x2={DOT.x + dx} y2={DOT.y + dy} stroke={RED} strokeWidth={6} strokeDasharray="14 10" strokeLinecap="round" />}
+              {/* the blue dot */}
+              <g opacity={lit} transform={`translate(${DOT.x + dx} ${DOT.y + dy})`}>
+                <circle r={46 + 10 * Math.sin(f / 10)} fill={drift > 0 ? RED : BLUE} opacity={0.18} />
+                <circle r={22} fill="#FFFFFF" />
+                <circle r={16} fill={drift > 0.15 ? RED : BLUE} />
+              </g>
+            </svg>
+            {/* the status bar and the map's search pill: it is a phone */}
+            <div style={{ position: "absolute", left: 30, top: 18, fontFamily: UI, fontWeight: 700, fontSize: 30, color: INK, opacity: lit }}>9:41</div>
+            <div style={{ position: "absolute", left: SC.w / 2 - 60, top: 14, width: 120, height: 34, borderRadius: 20, background: "#000" }} />
+            <div style={{ position: "absolute", left: 26, right: 26, bottom: 46, height: 84, borderRadius: 26, background: "rgba(30,34,44,0.92)", display: "flex", alignItems: "center", paddingLeft: 30, fontFamily: UI, fontSize: 32, color: DIM, opacity: lit }}>
+              Buscar en Mapas
+            </div>
+          </div>
+        </div>
+      </Travel>
+
+      {/* the distance it would be off */}
+      {f >= endsOn("10", 40) && (
+        <div style={{ position: "absolute", left: 0, top: 0, ...blurIn(f, endsOn("10", 40), { dur: 8, rise: 12 }) }}>
+          <Readout x={1030} y={1330} anchor="right" label="ERROR" value={`${Math.round(km)}`} unit="km" color={RED} glow={0.3 + 0.4 * prog(f, t.n10, 14)} scale={0.9} />
+        </div>
+      )}
+
+      {/* the satellite, and its clock running ahead */}
+      <Travel at={t.sat - 10} from="left" dist={360} dur={16} curve="measured" style={{ position: "absolute", left: 0, top: 0 }}>
+        <div style={{ position: "absolute", left: SAT.x - 300, top: SAT.y - 130, transform: `rotate(${-8 + 3 * Math.sin(f / 60)}deg)` }}>
+          <Satellite f={f} />
+        </div>
+        <div style={{ position: "absolute", left: SAT.x - 54, top: SAT.y + 110, padding: "4px 18px", borderRadius: 999, background: "#0B1222", border: `2px solid ${CYAN}`, fontFamily: UI, fontWeight: 700, fontSize: 34, color: CYAN, letterSpacing: 2, ...pop(f, t.gps, { dur: 8 }) }}>GPS</div>
+      </Travel>
+      {f >= endsOn("38", 30) && (
+        <div style={{ position: "absolute", left: 0, top: 0, ...blurIn(f, endsOn("38", 30), { dur: 8, rise: 12 }) }}>
+          <Readout x={1030} y={560} anchor="right" label="SU RELOJ" value={`+${Math.round(ahead) + (ahead >= 38 ? jitter(f, t.n38 + 40, 0) : 0)}`} unit="µs" color={AMBER} glow={0.3 + 0.4 * prog(f, t.n38, 14)} scale={0.9} />
+          <div style={{ position: "absolute", left: 740, width: 290, top: 728, textAlign: "right", fontFamily: UI, fontSize: 34, lineHeight: "42px", color: DIM, ...blurIn(f, t.mill, { dur: 8 }) }}>
+            millonésimas<br />de segundo
+            <div style={{ color: INK, fontWeight: 700, ...blurIn(f, t.dia, { dur: 8 }) }}>cada día</div>
+          </div>
+        </div>
+      )}
+      <CaptionShade to={540} o={0.9} />
+    </div>
+  );
+};

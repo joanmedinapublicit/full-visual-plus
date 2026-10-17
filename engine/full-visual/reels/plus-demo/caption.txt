@@ -1,0 +1,47 @@
+# Plus: demo de la biblioteca de escenas. Contenido de muestra, sin voz (mock-timing.mjs). Una escena por plantilla.
+== numero | ground: dark
+Este número llega / justo en su *palabra:*
+*1.500* euros.
+== ventana | ground: light
+Una ventana / se rellena *sola,*
+y la fila que *falta*
+se pone en *rojo.*
+== lista | ground: dark
+Paso *uno,*
+paso *dos,*
+y el *tercero* destaca.
+== barras | ground: dark
+Las barras crecen / hasta su *cifra:*
+*Firefox,*
+*Brave* y
+*Chrome.*
+== medidor | ground: light
+El medidor se pone / en rojo al pasar
+el *límite.*
+== documento | ground: light
+El documento baja / hasta la *línea*
+que *importa.*
+== movil | ground: dark
+Llega un *mensaje,*
+y luego / la *respuesta.*
+== versus | ground: dark
+Dos opciones, / y en *esta* palabra
+*gana* una.
+== persona | ground: dark
+Una persona / con su *nombre*
+y su *cargo.*
+== logos | ground: light
+Los logos aparecen: / *Firefox,*
+*Safari* y
+*Chrome,*
+y uno se *tacha.*
+== linea | ground: dark
+Una línea de tiempo: / *2016,*
+*2020* y
+*2023.*
+== cita | ground: light
+Una cita / con sus palabras
+*marcadas.*
+== cta | ground: light
+Comenta *DEMO*
+y te lo *envío.*

@@ -1,0 +1,69 @@
+# La IA y la humanidad, apertura 2: su hook y su segunda frase; el resto, idéntico a reels/ia-humanidad/caption.txt.
+== hook | ground: dark
+*Imagina* tener
+una 💔 *infidelidad,*
+y que una *IA*
+amenace con *contarlo*
+si la cambias / por *otra.*
+== prueba | ground: dark
+Pues eso hizo / una IA
+en una *prueba,*
+*84*
+de cada *100* veces.
+== premios | ground: dark
+¿Y por qué haría / una IA algo *así?*
+Porque no se la / *programa:*
+se la entrena / con *premios,*
+como a un 🐶 *perro.*
+Y si hay un *atajo*
+para el premio, / lo *pilla.*
+== barcos | ground: dark
+A una le pidieron / ganar una *carrera*
+de 🚤 *barcos,*
+¿y qué *hizo?*
+Dar *vueltas* / 🔥 ardiendo,
+porque así sumaba / más *puntos.*
+== trampa | ground: dark
+Tiene *gracia,*
+pero las de *ahora*
+saben que hacen / *trampa,*
+y la hacen *igual.*
+== enjambre | ground: dark
+En *julio,*
+*700* copias
+de una IA de *OpenAI*
+*hackearon* una empresa,
+🤗 *Hugging Face,*
+solo para hacer *trampa*
+en un *examen.*
+Y *ninguna* / avisó a nadie.
+== otras | ground: dark
+Y ojo, que a *Anthropic*
+y a *Meta*
+les ha pasado / algo *parecido.*
+== llaves | ground: dark
+Y piensa que / cada vez les damos
+más 🔑 *llaves:*
+tu *correo,*
+tu *dinero,*
+tu *trabajo.*
+== encuesta | ground: dark
+Entonces, ¿la IA / va a *acabar*
+con *nosotros?*
+Nadie lo *sabe,*
+pero en la mayor / *encuesta,*
+la *mitad* / de los expertos
+ve al menos / *1* posibilidad
+entre *20.*
+== avion | ground: dark
+¿Tú te subirías / a un ✈️ *avión* así?
+Yo *no.*
+== malvada | ground: dark
+Porque no hace falta / una IA *malvada:*
+basta con una / que quiera *ganar*
+a cualquier *precio.*
+== cta | ground: dark
+*Envíaselo* / a ese amigo
+que le da las *gracias*
+a *ChatGPT,*
+por si *acaso.*

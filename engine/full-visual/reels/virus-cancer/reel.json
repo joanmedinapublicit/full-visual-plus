@@ -1,0 +1,36 @@
+{
+  "language": "es-ES",
+  "voice": {
+    "id": "851ejYcv2BoNPjrkw93G",
+    "name": "Tony - Expressive, Fast and Spontaneous (ElevenLabs library, Spain), eleven_v4, no audio tags, one take, silences cut 0.2 s, hook untouched",
+    "model": "eleven_v4",
+    "speed": 1,
+    "stability": 0.35,
+    "similarity": 0.7,
+    "style": 0
+  },
+  "theme": {
+    "motion": "measured",
+    "caption": {
+      "leadMs": 80
+    },
+    "handover": "scroll",
+    "grounds": {
+      "dark": {
+        "bg": "#1B0C3A",
+        "grid": "rgba(255,255,255,0)",
+        "spoken": "#8F84B4",
+        "card": "#2A1554",
+        "hairline": "#3D2670",
+        "dim": "#ADA2D0"
+      }
+    }
+  },
+  "chrome": {
+    "type": "none"
+  },
+  "vocabulary": [
+    "Halassy",
+    "Zagreb"
+  ]
+}

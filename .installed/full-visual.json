@@ -1,0 +1,13 @@
+{
+  "name": "full-visual",
+  "version": "0.2.0",
+  "at": "2026-10-15T15:03:30.812Z",
+  "files": [
+    "engine/full-visual",
+    ".agents/skills/full-visual",
+    ".agents/skills/full-visual-script",
+    ".agents/skills/full-visual-customization",
+    "packs/full-visual/setup.json",
+    "packs/full-visual/SPEC.md"
+  ]
+}

@@ -1,0 +1,71 @@
+/* Plus pages. Same tokens as the rest of the workspace: ink and hairlines for what the machine did, the cut colour for
+   what needs you, jade for what is settled. Mobile first: every row stacks under 640 px. */
+#keyframes-os .plus { max-width: 920px; }
+#keyframes-os .plus[aria-busy="true"] { cursor: progress; }
+#keyframes-os .plus-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0 28px; border-bottom: 1px solid var(--rule); }
+#keyframes-os .plus-tabs a { padding: 10px 12px; color: var(--ink-3); text-decoration: none; font-size: 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+#keyframes-os .plus-tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+#keyframes-os .plus-alert { margin: 0 0 20px; }
+#keyframes-os .plus-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+#keyframes-os .plus-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+#keyframes-os .plus-card:hover { border-color: var(--rule-strong); }
+#keyframes-os .plus-card span { color: var(--ink-2); font-size: 14px; line-height: 1.45; flex: 1; }
+#keyframes-os .plus-card em { font-style: normal; font-size: 13px; color: var(--ink); font-weight: 600; }
+#keyframes-os .plus-card.is-off { opacity: .62; }
+#keyframes-os .plus-card.is-off em { color: var(--ink-3); font-weight: 500; }
+#keyframes-os .plus-section { margin-top: 34px; }
+#keyframes-os .plus-group { margin-top: 26px; }
+#keyframes-os .plus-switches { display: flex; flex-direction: column; }
+#keyframes-os .plus-switch-row { position: relative; display: flex; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+#keyframes-os .plus-switch-copy { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+#keyframes-os .plus-switch-copy span { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+#keyframes-os .plus-switch-copy .plus-blocked { color: var(--cut); font-size: 13px; }
+#keyframes-os .plus-switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#keyframes-os .plus-switch { flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--rule-strong); position: relative; transition: background .18s; }
+#keyframes-os .plus-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s; }
+#keyframes-os .plus-switch-row input:checked + .plus-switch { background: var(--good); }
+#keyframes-os .plus-switch-row input:checked + .plus-switch::after { transform: translateX(18px); }
+#keyframes-os .plus-switch-row input:focus-visible + .plus-switch { outline: 2px solid var(--ink); outline-offset: 2px; }
+#keyframes-os .plus-switch-row input:disabled + .plus-switch { opacity: .5; }
+#keyframes-os .plus-foot { margin-top: 22px; color: var(--ink-3); }
+#keyframes-os .plus-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); margin-bottom: 18px; }
+#keyframes-os .plus-panel p { margin: 4px 0 0; }
+#keyframes-os .plus-queue { flex-direction: column; align-items: stretch; }
+#keyframes-os .plus-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+#keyframes-os .plus-list li { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+#keyframes-os .plus-list li span { color: var(--ink-2); }
+#keyframes-os .plus-list code { color: var(--ink-3); word-break: break-all; }
+#keyframes-os .plus-progress { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+#keyframes-os .plus-progress i { display: block; height: 100%; background: var(--ink); transition: width .4s; }
+#keyframes-os .plus-reels, #keyframes-os .plus-hooks, #keyframes-os .plus-ideas { display: flex; flex-direction: column; gap: 12px; }
+#keyframes-os .plus-reel, #keyframes-os .plus-hook, #keyframes-os .plus-idea { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); }
+#keyframes-os .plus-reel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+#keyframes-os .plus-reel-head > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#keyframes-os .plus-reel-head strong { overflow-wrap: anywhere; }
+#keyframes-os .plus-job { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+#keyframes-os .plus-video { display: block; margin-top: 14px; width: 100%; max-width: 270px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+#keyframes-os .plus-hook-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+#keyframes-os .plus-hook-text { margin: 8px 0 14px; color: var(--ink-2); line-height: 1.45; }
+#keyframes-os .plus-hook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 14px; }
+#keyframes-os .plus-hook-grid .field { margin: 0; }
+#keyframes-os .plus-inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#keyframes-os .plus-inline select { min-width: 0; max-width: 100%; }
+#keyframes-os .plus-table-wrap { overflow-x: auto; }
+#keyframes-os .plus-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#keyframes-os .plus-table th { text-align: left; font-weight: 600; color: var(--ink-3); font-size: 12px; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+#keyframes-os .plus-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+#keyframes-os .plus-idea-head { display: flex; gap: 12px; align-items: baseline; }
+#keyframes-os .plus-rank { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+#keyframes-os .plus-idea p { margin: 8px 0; line-height: 1.5; color: var(--ink-2); }
+#keyframes-os .plus-sources { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#keyframes-os .plus-qr { align-items: flex-start; justify-content: flex-start; }
+#keyframes-os .plus-qr-code { flex: none; width: 168px; height: 168px; padding: 8px; background: #fff; border-radius: 12px; border: 1px solid var(--rule); }
+#keyframes-os .plus-qr-code svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 640px) {
+  #keyframes-os .plus-panel, #keyframes-os .plus-reel-head { flex-direction: column; align-items: stretch; }
+  #keyframes-os .plus-panel > .btn, #keyframes-os .plus-reel-head > .btn { align-self: flex-start; }
+  #keyframes-os .plus-qr { flex-direction: column; }
+  #keyframes-os .plus-video { max-width: 100%; }
+  #keyframes-os .plus-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #keyframes-os .plus-tabs a { white-space: nowrap; }
+}

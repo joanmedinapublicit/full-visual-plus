@@ -1,0 +1,40 @@
+{
+  "language": "es-ES",
+  "voice": {
+    "id": "851ejYcv2BoNPjrkw93G",
+    "name": "Tony - Expressive, Fast and Spontaneous (ElevenLabs library, Spain), eleven_v4, no audio tags, one take, silences cut 0.2 s, hook untouched",
+    "model": "eleven_v4",
+    "speed": 1,
+    "stability": 0.35,
+    "similarity": 0.7,
+    "style": 0
+  },
+  "theme": {
+    "motion": "measured",
+    "caption": {
+      "leadMs": 80
+    },
+    "handover": "scroll",
+    "grounds": {
+      "dark": {
+        "bg": "#0B1027",
+        "grid": "rgba(255,255,255,0.026)",
+        "spoken": "#6F769C",
+        "card": "#141B3D",
+        "hairline": "#2B3566",
+        "dim": "#8E96C4"
+      }
+    }
+  },
+  "chrome": {
+    "type": "none"
+  },
+  "vocabulary": [
+    "OpenAI",
+    "Anthropic",
+    "Hugging Face",
+    "Meta",
+    "ChatGPT",
+    "Claude"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "language": "es-ES",
+  "voice": {
+    "provider": "fal",
+    "id": "851ejYcv2BoNPjrkw93G",
+    "name": "Tony (Spain) via fal.ai, ElevenLabs eleven_v3, creative (stability 0), livelier hook, one take, forced alignment, silences cut 0.2 s",
+    "model": "eleven_v3",
+    "speed": 1,
+    "stability": 0.0,
+    "similarity": 0.8,
+    "style": 0
+  },
+  "theme": {
+    "motion": "measured",
+    "caption": {
+      "leadMs": 80
+    },
+    "handover": "rise",
+    "marker": {
+      "style": "select",
+      "color": "#FFB547"
+    },
+    "grounds": {
+      "dark": {
+        "bg": "#0B0726",
+        "grid": "rgba(255,255,255,0)",
+        "ink": "#FFFFFF",
+        "spoken": "#8F84B4",
+        "card": "#0C1222",
+        "hairline": "#1A2340",
+        "dim": "#ADA2D0"
+      }
+    }
+  },
+  "chrome": {
+    "type": "none"
+  },
+  "vocabulary": [
+    "GPS",
+    "NASA"
+  ],
+  "handovers": {
+    "velocidad": "zoom",
+    "gps": "zoom",
+    "peso": "zoom",
+    "estudio": "zoom",
+    "final": "zoom",
+    "cta": "zoom"
+  }
+}

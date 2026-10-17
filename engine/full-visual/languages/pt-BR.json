@@ -1,0 +1,13 @@
+{
+  "code": "pt-BR",
+  "name": "Português do Brasil",
+  "status": "novo no Plus: ainda não testado num reel publicado. Ouça a gravação inteira antes de montar.",
+  "speechModel": "multilingual small (models/ggml-small.bin)",
+  "voice": { "provider": "elevenlabs", "suggestion": "uma voz brasileira da biblioteca do ElevenLabs com eleven_v3, escolhida de ouvido", "audition": "node scripts/plus/voices.mjs list --language pt --accent brazilian" },
+  "glue": ["Então", "Ou seja", "É que", "O curioso é que", "Acontece que", "Basicamente", "Olha só", "Tipo", "Mas presta atenção"],
+  "numbers": { "caption": "1.500 · 2,5% em algarismos no caption.txt", "spoken": "No script.v3.txt, por extenso: «mil e quinhentos reais», «dois vírgula cinco por cento»." },
+  "ask": "Comenta «PALAVRA» que eu te mando.",
+  "follow": "Me segue que no próximo eu te conto…",
+  "commentBox": "Adicione um comentário...",
+  "notes": "Português do Brasil: você, o pronome antes do verbo (te mando)."
+}

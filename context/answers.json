@@ -1,0 +1,10 @@
+{
+  "audience": {
+    "for": "gente de unos 23 años, como Joan",
+    "need": null,
+    "not_for": null
+  },
+  "credibility": [],
+  "voice": { "never": [], "always": [], "reference_posts": [] },
+  "read": { "audience.for": "buyer" }
+}

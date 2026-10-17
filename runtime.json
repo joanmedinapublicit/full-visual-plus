@@ -1,0 +1,75 @@
+{
+  "name": "keyframes-runtime",
+  "version": "0.2.10",
+  "setup_version": 1,
+  "node": ">=22.12",
+  "packs": [
+    {
+      "name": "full-visual",
+      "version": "0.2.0",
+      "setup_version": 1,
+      "command": "/full-visual",
+      "runtime": ">=0.2.10",
+      "first_run": {
+        "rank": 1,
+        "why": "it starts from a subject, nothing to film"
+      },
+      "needs": {
+        "account": false,
+        "keys": [],
+        "optional_keys": [
+          "ELEVENLABS_API_KEY",
+          "OPENAI_API_KEY",
+          "FISH_API_KEY",
+          "COMPOSIO_API_KEY"
+        ],
+        "keys_note": "A voice needs the buyer's own key for one service: ElevenLabs (exact word timing, the house voice), OpenAI or Fish Audio. Instagram through Composio is optional and only steers topics.",
+        "inputs": [
+          "a subject for the Research step, and optionally the buyer's own transcript for the Transcript step"
+        ],
+        "deps": {
+          "platform": "macOS, Windows or Linux. Rendering, voice and checks are the same everywhere; a voice without word timestamps is timed by whisper.cpp, which the folder fetches once.",
+          "ffmpeg": "the machine's own ffmpeg and ffprobe, because the engine's scripts call them by name",
+          "python": "numpy, run through the folder's Python runner (scripts/py.mjs), no python3 on the PATH needed",
+          "node": "remotion and @remotion/google-fonts from the folder's own package.json",
+          "browser": "the headless shell Remotion fetches; CHROME overrides it"
+        },
+        "tools": [
+          {
+            "name": "ffmpeg",
+            "why": "voice timing, pause trimming and the render checks",
+            "bin": "ffmpeg",
+            "args": [
+              "-version"
+            ],
+            "install": {
+              "darwin": "brew install ffmpeg",
+              "win32": "winget install -e --id Gyan.FFmpeg --accept-package-agreements --accept-source-agreements",
+              "linux": "sudo apt install -y ffmpeg"
+            }
+          },
+          {
+            "name": "ffprobe",
+            "why": "reading a take's length, and it comes with ffmpeg",
+            "bin": "ffprobe",
+            "args": [
+              "-version"
+            ],
+            "install": {
+              "darwin": "brew install ffmpeg",
+              "win32": "winget install -e --id Gyan.FFmpeg --accept-package-agreements --accept-source-agreements",
+              "linux": "sudo apt install -y ffmpeg"
+            }
+          }
+        ]
+      },
+      "keep": [
+        "engine/full-visual/reels",
+        "engine/full-visual/public",
+        "engine/full-visual/output"
+      ],
+      "at": "2026-10-02T21:53:07.127Z"
+    }
+  ],
+  "compositions": []
+}

@@ -1,0 +1,545 @@
+{
+  "about": "Plus, Biblioteca de escenas. What each template draws and the props it takes. A 'word' is a cue: a word spoken in that scene, as written in caption.txt ('2023.', 'it#2' for its second time). An 'asset' is a file in reels/<slug>/assets/. A 'tone' is ink, dim, alarm, ok, positive, brand or link.",
+  "templates": {
+    "BigNumber": {
+      "what": "A number that runs and lands on its word at hero size, what it counts under it, its source at the foot. Optionally a field of copies filling while it counts.",
+      "for": "a price, a fine, a count, a percentage; the payoff number; 'per visitor' multipliers (copies)",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true,
+          "doc": "the figure it lands on"
+        },
+        "land": {
+          "type": "word",
+          "required": true,
+          "doc": "the word it lands on"
+        },
+        "from": {
+          "type": "number",
+          "doc": "where it starts counting, 0 by default"
+        },
+        "prefix": {
+          "type": "string",
+          "doc": "'$', '€'"
+        },
+        "suffix": {
+          "type": "string",
+          "doc": "'%', ' €', 'x'"
+        },
+        "decimals": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string",
+          "doc": "what it counts, one short line"
+        },
+        "labelOn": {
+          "type": "word"
+        },
+        "source": {
+          "type": "string",
+          "doc": "one grey line: who measured it"
+        },
+        "tone": {
+          "type": "tone"
+        },
+        "turnOn": {
+          "type": "word",
+          "doc": "recolour on this word"
+        },
+        "turnTone": {
+          "type": "tone"
+        },
+        "live": {
+          "type": "boolean",
+          "doc": "keeps twitching after it lands"
+        },
+        "copies": {
+          "type": "number",
+          "doc": "up to 400 dots filling while it counts"
+        }
+      }
+    },
+    "AppWindow": {
+      "what": "A real interface redrawn: title bar, optional address bar, only the rows the sentence needs, each arriving or typing on its word. A fault happens in place: a row turns red, or a missing row opens dashed with a pill.",
+      "for": "the viewer's own thing (a signup form, a settings page, an app), a default nobody chose, something missing",
+      "props": {
+        "app": {
+          "type": "string",
+          "required": true,
+          "doc": "the name in the title bar"
+        },
+        "logo": {
+          "type": "asset"
+        },
+        "url": {
+          "type": "string",
+          "doc": "an address bar, for a web page"
+        },
+        "rows": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            },
+            "type": {
+              "type": "boolean",
+              "doc": "types itself on"
+            },
+            "tone": {
+              "type": "tone"
+            },
+            "label": {
+              "type": "string",
+              "doc": "a field label on the left"
+            },
+            "missing": {
+              "type": "boolean",
+              "doc": "the absent thing, as a red dashed row"
+            },
+            "pill": {
+              "type": "string",
+              "doc": "the missing pill's word"
+            },
+            "alarmOn": {
+              "type": "word"
+            },
+            "okOn": {
+              "type": "word"
+            }
+          }
+        },
+        "button": {
+          "type": "string"
+        },
+        "clickOn": {
+          "type": "word"
+        }
+      }
+    },
+    "Checklist": {
+      "what": "Items lighting in order, one per word, each ticked or numbered as it is said. The last one stands out on purpose; any item can be struck through on a word.",
+      "for": "steps, a list of risks or tools, stages named in one sentence",
+      "props": {
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            },
+            "icon": {
+              "type": "asset"
+            },
+            "strikeOn": {
+              "type": "word"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "mark": {
+          "type": "enum",
+          "values": [
+            "check",
+            "number"
+          ]
+        },
+        "lastStandsOut": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Bars": {
+      "what": "Values side by side, each bar growing to finish on its own word while its number runs; one highlighted. The scale is the largest value.",
+      "for": "a comparison between companies, countries, years, models",
+      "props": {
+        "title": {
+          "type": "string"
+        },
+        "bars": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "label": {
+              "type": "string",
+              "required": true
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            },
+            "highlight": {
+              "type": "boolean"
+            },
+            "logo": {
+              "type": "asset"
+            }
+          }
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "Gauge": {
+      "what": "An arc filling to finish on its word, flipping to red on the frame the value crosses its threshold.",
+      "for": "a limit crossed, a capacity, a budget running out",
+      "props": {
+        "value": {
+          "type": "number",
+          "required": true
+        },
+        "max": {
+          "type": "number",
+          "required": true
+        },
+        "land": {
+          "type": "word",
+          "required": true
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "Document": {
+      "what": "The real document a claim comes from, scrolled smoothly to the line that matters, which is marked as it is said.",
+      "for": "a ruling, a paper, a law, a release note, a terms page",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "meta": {
+          "type": "string",
+          "doc": "issuer and date"
+        },
+        "logo": {
+          "type": "asset"
+        },
+        "lines": {
+          "type": "list",
+          "required": true,
+          "item": "string",
+          "doc": "the document's own words, verbatim; 6-14 lines"
+        },
+        "highlight": {
+          "type": "number",
+          "doc": "index of the line that matters"
+        },
+        "scrollOn": {
+          "type": "word"
+        },
+        "markOn": {
+          "type": "word"
+        }
+      }
+    },
+    "Phone": {
+      "what": "A phone with a conversation (bubbles) or notifications, each arriving on its word.",
+      "for": "the text someone sent, the DM, the notification that gives it away, a scam message",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "doc": "the contact or app name"
+        },
+        "avatar": {
+          "type": "asset"
+        },
+        "style": {
+          "type": "enum",
+          "values": [
+            "messages",
+            "notifications"
+          ]
+        },
+        "messages": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            },
+            "from": {
+              "type": "enum",
+              "values": [
+                "them",
+                "me"
+              ]
+            },
+            "type": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "Versus": {
+      "what": "Two things side by side at the same size until the word that decides it: the winner grows and goes green, the loser dims and is struck through.",
+      "for": "browser A against B, before and after, myth against fact",
+      "props": {
+        "left": {
+          "type": "object",
+          "required": true,
+          "props": {
+            "name": {
+              "type": "string",
+              "required": true
+            },
+            "logo": {
+              "type": "asset"
+            },
+            "value": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "on": {
+              "type": "word",
+              "doc": "this side lights up on its word"
+            }
+          }
+        },
+        "right": {
+          "type": "object",
+          "required": true,
+          "props": {
+            "name": {
+              "type": "string",
+              "required": true
+            },
+            "logo": {
+              "type": "asset"
+            },
+            "value": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "on": {
+              "type": "word",
+              "doc": "this side lights up on its word"
+            }
+          }
+        },
+        "winner": {
+          "type": "enum",
+          "values": [
+            "left",
+            "right"
+          ]
+        },
+        "decideOn": {
+          "type": "word"
+        },
+        "strikeLoser": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Person": {
+      "what": "A real portrait, the name typing on, the job under it, optionally a badge and the line they said. With no photo, a drawn silhouette (never initials).",
+      "for": "who did it, who said it, the one person the story follows",
+      "props": {
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "role": {
+          "type": "string"
+        },
+        "photo": {
+          "type": "asset"
+        },
+        "on": {
+          "type": "word"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "quoteOn": {
+          "type": "word"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "badgeOn": {
+          "type": "word"
+        }
+      }
+    },
+    "Logos": {
+      "what": "Real logos, bare, popping in on their words into slots reserved from the first frame; one can be struck through, one can be picked while the others step back.",
+      "for": "the companies, browsers, apps or labs a sentence names",
+      "props": {
+        "logos": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "src": {
+              "type": "asset",
+              "required": true
+            },
+            "name": {
+              "type": "string"
+            },
+            "on": {
+              "type": "word"
+            }
+          }
+        },
+        "strike": {
+          "type": "string",
+          "doc": "the name or src of the one struck through"
+        },
+        "strikeOn": {
+          "type": "word"
+        },
+        "pick": {
+          "type": "string"
+        },
+        "pickOn": {
+          "type": "word"
+        },
+        "names": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Timeline": {
+      "what": "Dates on one line, a marker travelling to each on its word, the current one lit and the past ones dimmed.",
+      "for": "a story in steps, a history, a deadline approaching",
+      "props": {
+        "events": {
+          "type": "list",
+          "required": true,
+          "item": {
+            "date": {
+              "type": "string",
+              "required": true
+            },
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            },
+            "alarm": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "CommentCTA": {
+      "what": "The ask performed: a cursor taps the comment box, the keyword types itself, the cursor sends it, and the reward arrives as a DM.",
+      "for": "the closing ask, always (comment 'KEYWORD')",
+      "props": {
+        "keyword": {
+          "type": "string",
+          "required": true
+        },
+        "typeOn": {
+          "type": "word",
+          "required": true
+        },
+        "sendOn": {
+          "type": "word"
+        },
+        "reward": {
+          "type": "string",
+          "required": true,
+          "doc": "what arrives in the DM; it must exist before posting"
+        },
+        "rewardOn": {
+          "type": "word"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "asset"
+        },
+        "placeholder": {
+          "type": "string",
+          "doc": "the comment box's text in the reel's language"
+        }
+      }
+    },
+    "Quote": {
+      "what": "A sentence someone really wrote or said, large, its key words marked one by one as the voice reaches them.",
+      "for": "the line that turns the argument, a verbatim claim",
+      "props": {
+        "text": {
+          "type": "string",
+          "required": true
+        },
+        "marks": {
+          "type": "list",
+          "item": {
+            "word": {
+              "type": "string",
+              "required": true
+            },
+            "on": {
+              "type": "word"
+            }
+          }
+        },
+        "by": {
+          "type": "string"
+        },
+        "byPhoto": {
+          "type": "asset"
+        }
+      }
+    }
+  }
+}

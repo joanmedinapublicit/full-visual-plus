@@ -1,0 +1,13 @@
+{
+  "code": "ca-ES",
+  "name": "Català",
+  "status": "nou a Plus: sense provar amb un reel publicat. Escolta la presa sencera abans de muntar res.",
+  "speechModel": "multilingual small (models/ggml-small.bin)",
+  "voice": { "provider": "elevenlabs", "suggestion": "una veu catalana de la biblioteca d'ElevenLabs amb eleven_v3; tria-la d'oïda", "audition": "node scripts/plus/voices.mjs list --language ca" },
+  "glue": ["Doncs", "O sigui", "I és que", "El curiós és que", "Resulta que", "Bàsicament", "Fixa't", "Així que", "Però compte"],
+  "numbers": { "caption": "1.500 · 2,5 % amb xifres a caption.txt", "spoken": "A script.v3.txt, en paraules: «mil cinc-cents euros», «dos coma cinc per cent»." },
+  "ask": "Comenta «PARAULA» i t'ho envio.",
+  "follow": "Segueix-me, que al pròxim t'explico…",
+  "commentBox": "Afegeix un comentari...",
+  "notes": "Escrit com es parla, no traduït del castellà. Vigila els noms propis que la veu pronuncia en castellà."
+}
